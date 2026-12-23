@@ -1,0 +1,16 @@
+version: 2
+
+seeds:
+  - name: customer_categories
+    description: "Reference mapping for customer categories"
+
+    columns:
+      - name: CATEGORY_ID
+        data_tests:
+          - not_null
+          - unique
+
+      - name: CATEGORY_NAME
+        data_tests:
+          - not_null
+          - unique
