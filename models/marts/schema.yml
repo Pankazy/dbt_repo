@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "One row per order"
+
+    data_tests:
+      - unique:
+          arguments:
+            column_name: ORDER_ID
+
+    columns:
+      - name: ORDER_ID
+        data_tests:
+          - not_null
+
+      - name: CUSTOMER_ID
+        data_tests:
+          - not_null
+
+  - name: dim_customers
+    description: "One row per customer"
+
+    columns:
+      - name: CUSTOMER_ID
+        data_tests:
+          - not_null
+          - unique
+
+  - name: agg_monthly_sales
+    columns:
+      - name: SALES_MONTH
+        data_tests:
+          - not_null
+          - unique

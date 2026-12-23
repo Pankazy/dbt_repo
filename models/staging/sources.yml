@@ -1,0 +1,42 @@
+version: 2
+
+sources:
+  - name: raw
+    database: DBT_TRAINING
+    schema: RAW
+
+    tables:
+      - name: customers
+
+      - name: orders
+        config:
+          loaded_at_field: UPDATED_AT
+          freshness:
+            warn_after:
+              count: 2
+              period: hour
+            error_after:
+              count: 6
+              period: hour
+
+      - name: order_items
+        config:
+          loaded_at_field: UPDATED_AT
+          freshness:
+            warn_after:
+              count: 2
+              period: hour
+            error_after:
+              count: 6
+              period: hour
+
+      - name: payments
+        config:
+          loaded_at_field: UPDATED_AT
+          freshness:
+            warn_after:
+              count: 2
+              period: hour
+            error_after:
+              count: 6
+              period: hour

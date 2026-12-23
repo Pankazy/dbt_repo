@@ -1,0 +1,15 @@
+SELECT
+    CUSTOMER_ID,
+    CUSTOMER_NAME,
+    CITY,
+
+    COUNT(ORDER_ID) AS TOTAL_ORDERS,
+
+    SUM(ORDER_AMOUNT) AS TOTAL_SALES
+
+FROM {{ ref('int_customer_orders') }}
+
+GROUP BY
+    CUSTOMER_ID,
+    CUSTOMER_NAME,
+    CITY

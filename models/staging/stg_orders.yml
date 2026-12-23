@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_orders
+    columns:
+      - name: ORDER_ID
+        data_tests:
+          - not_null
+          - unique
+
+      - name: CUSTOMER_ID
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: CUSTOMER_ID
+
+      - name: ORDER_STATUS
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - PENDING
+                  - COMPLETED
+                  - CANCELLED     
+
+      - name: ORDER_AMOUNT
+        data_tests:
+          - positive_value                       
